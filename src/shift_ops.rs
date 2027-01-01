@@ -62,7 +62,7 @@ mod be {
     }
 }
 
-#[cfg(feature = "big_endian")]
+#[cfg(feature = "little_endian")]
 mod le {
     use super::*;
     #[cfg(feature = "byte_impls")]
@@ -92,6 +92,7 @@ mod le {
 mod tests {
     use crate::*;
 
+    #[cfg(all(feature = "big_endian", feature = "integer_impls"))]
     #[test]
     fn shl_be() {
         let mut ne1 = 0xfee1;
@@ -103,6 +104,7 @@ mod tests {
         assert_eq!(ne1, be1.into());
     }
 
+    #[cfg(all(feature = "big_endian", feature = "integer_impls"))]
     #[test]
     fn shr_be() {
         let mut ne1 = 0xfee1;
@@ -112,5 +114,29 @@ mod tests {
         be1 >>= 5.into();
         ne1 >>= 5;
         assert_eq!(ne1, be1.into());
+    }
+
+    #[cfg(all(feature = "little_endian", feature = "integer_impls"))]
+    #[test]
+    fn shl_le() {
+        let mut ne1 = 0xfee1;
+        let mut le1 = u64le::from(ne1);
+        le1 <<= 5.into();
+        ne1 <<= 5;
+        le1 <<= 5.into();
+        ne1 <<= 5;
+        assert_eq!(ne1, le1.into());
+    }
+
+    #[cfg(all(feature = "little_endian", feature = "integer_impls"))]
+    #[test]
+    fn shr_le() {
+        let mut ne1 = 0xfee1;
+        let mut le1 = u64le::from(ne1);
+        le1 >>= 5.into();
+        ne1 >>= 5;
+        le1 >>= 5.into();
+        ne1 >>= 5;
+        assert_eq!(ne1, le1.into());
     }
 }
