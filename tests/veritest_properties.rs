@@ -674,7 +674,15 @@ mod text_props {
     }
 }
 
-#[cfg(all(feature = "derive", feature = "io-std", feature = "text_all"))]
+#[cfg(all(
+    feature = "both_endian",
+    feature = "integer_impls",
+    feature = "float_impls",
+    feature = "byte_impls",
+    feature = "derive",
+    feature = "io-std",
+    feature = "text_all"
+))]
 mod derive_io_props {
     use simple_endian::{Endianize, read_specific, write_specific};
     use std::io::Cursor;

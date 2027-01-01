@@ -21,7 +21,7 @@ harness = false
 [dev-dependencies]
 memmap = "0.7"
 bencher = "0.1.5"
-veritest = { git = "https://github.com/rexlunae/veritest.git", rev = "b284b65fd3e2efe8992e346baa2efbb264da67f6" }
+veritest = "0.1"
 
 [dependencies]
 simple_endian_derive = { version = "0.4.12", path = "./simple_endian_derive", optional = true }
