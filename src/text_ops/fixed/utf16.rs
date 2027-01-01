@@ -94,7 +94,7 @@ impl<const N: usize> TryFrom<&[u16]> for FixedUtf16LeCodeUnits<N> {
         }
         let mut units = [LittleEndian::from_bits(0u16); N];
         for (dst, src) in units.iter_mut().zip(v.iter().copied()) {
-            *dst = LittleEndian::from_bits(src);
+            *dst = LittleEndian::from(src);
         }
         Ok(Self { units })
     }
@@ -112,7 +112,7 @@ impl<const N: usize> TryFrom<&[u16]> for FixedUtf16BeCodeUnits<N> {
         }
         let mut units = [BigEndian::from_bits(0u16); N];
         for (dst, src) in units.iter_mut().zip(v.iter().copied()) {
-            *dst = BigEndian::from_bits(src);
+            *dst = BigEndian::from(src);
         }
         Ok(Self { units })
     }
@@ -159,7 +159,7 @@ impl<const N: usize> TryFrom<&str> for FixedUtf16LeCodeUnits<N> {
 
         for (idx, dst) in units.iter_mut().enumerate() {
             match it.next() {
-                Some(cu) => *dst = LittleEndian::from_bits(cu),
+                Some(cu) => *dst = LittleEndian::from(cu),
                 None => {
                     return Err(FixedUtf16Error::WrongCodeUnitCount {
                         expected: N,
@@ -191,7 +191,7 @@ impl<const N: usize> TryFrom<&str> for FixedUtf16BeCodeUnits<N> {
 
         for (idx, dst) in units.iter_mut().enumerate() {
             match it.next() {
-                Some(cu) => *dst = BigEndian::from_bits(cu),
+                Some(cu) => *dst = BigEndian::from(cu),
                 None => {
                     return Err(FixedUtf16Error::WrongCodeUnitCount {
                         expected: N,
@@ -434,7 +434,7 @@ impl<const N: usize> TryFrom<&str> for FixedUtf16LeNullPadded<N> {
         while i < N {
             match it.next() {
                 Some(cu) => {
-                    units[i] = LittleEndian::from_bits(cu);
+                    units[i] = LittleEndian::from(cu);
                     i += 1;
                 }
                 None => break,
@@ -464,7 +464,7 @@ impl<const N: usize> TryFrom<&str> for FixedUtf16BeNullPadded<N> {
         while i < N {
             match it.next() {
                 Some(cu) => {
-                    units[i] = BigEndian::from_bits(cu);
+                    units[i] = BigEndian::from(cu);
                     i += 1;
                 }
                 None => break,
@@ -675,7 +675,7 @@ impl<const N: usize> SpecificEndianOwned for FixedUtf16LeCodeUnits<N> {
     fn to_big_endian(&self) -> Self::Big {
         let mut units = [BigEndian::from_bits(0u16); N];
         for (dst, src) in units.iter_mut().zip(self.units.iter()) {
-            *dst = BigEndian::from_bits(src.to_native());
+            *dst = BigEndian::from(src.to_native());
         }
         FixedUtf16CodeUnitsEndian { units }
     }
@@ -704,7 +704,7 @@ impl<const N: usize> SpecificEndianOwned for FixedUtf16BeCodeUnits<N> {
     fn to_little_endian(&self) -> Self::Little {
         let mut units = [LittleEndian::from_bits(0u16); N];
         for (dst, src) in units.iter_mut().zip(self.units.iter()) {
-            *dst = LittleEndian::from_bits(src.to_native());
+            *dst = LittleEndian::from(src.to_native());
         }
         FixedUtf16CodeUnitsEndian { units }
     }
